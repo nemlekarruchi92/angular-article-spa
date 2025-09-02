@@ -1,0 +1,39 @@
+<section class="lanes" aria-label="Editorial lanes">
+  <h2 class="sr-only">Curate articles</h2>
+
+  <div
+    class="lane"
+    *ngFor="let lane of laneOrder"
+    [attr.aria-label]="lane"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop($event, lane)"
+  >
+    <header class="lane-header">
+      <h3>{{ lane }}</h3>
+      <button
+        class="lane-drop-target"
+        (keydown)="onLaneKeydown($event, lane)"
+        (click)="onLaneClickDrop(lane)"
+        [disabled]="!grabbed"
+      >
+        Drop here
+      </button>
+    </header>
+
+    <ul class="lane-list" role="list">
+      <li
+        class="card"
+        *ngFor="let a of lanes[lane]; let i = index; trackBy: trackById"
+        role="listitem"
+        tabindex="0"
+        draggable="true"
+        (dragstart)="onDragStart($event, a, lane)"
+        (keydown)="onCardKeydown($event, a, lane, i)"
+        (click)="onCardClickPick(a, lane)"
+      >
+        <h4 class="card-title">{{ a.title }}</h4>
+        <div class="card-meta">#{{ a.id }}</div>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CurationLanesComponent } from './curation-lane/curation-lane';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet,CurationLanesComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
